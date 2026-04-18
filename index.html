@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;family=Space+Grotesk:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#6e3bd7",
+                        "on-secondary-container": "#e1ffec",
+                        "surface-container": "#151925",
+                        "error-dim": "#d73357",
+                        "tertiary-container": "#4388fd",
+                        "surface-bright": "#262c3a",
+                        "on-error-container": "#ffb2b9",
+                        "error": "#ff6e84",
+                        "error-container": "#a70138",
+                        "on-secondary-fixed": "#00452d",
+                        "secondary-container": "#006c49",
+                        "on-surface": "#ebedfb",
+                        "on-surface-variant": "#a7abb7",
+                        "surface-dim": "#0a0e17",
+                        "primary-container": "#ae8dff",
+                        "secondary": "#69f6b8",
+                        "surface-container-high": "#1a1f2c",
+                        "primary-fixed": "#ae8dff",
+                        "primary-fixed-dim": "#a27cff",
+                        "on-primary": "#39008c",
+                        "tertiary-fixed-dim": "#73a2ff",
+                        "surface": "#0a0e17",
+                        "surface-container-low": "#0f131d",
+                        "outline-variant": "#444852",
+                        "surface-container-lowest": "#000000",
+                        "secondary-fixed": "#69f6b8",
+                        "on-primary-container": "#2b006e",
+                        "on-tertiary-fixed": "#00163b",
+                        "secondary-dim": "#58e7ab",
+                        "on-primary-fixed": "#000000",
+                        "tertiary-fixed": "#8ab0ff",
+                        "primary": "#ba9eff",
+                        "inverse-on-surface": "#515560",
+                        "outline": "#727581",
+                        "surface-container-highest": "#202633",
+                        "inverse-surface": "#faf9ff",
+                        "primary-dim": "#8455ef",
+                        "on-primary-fixed-variant": "#370086",
+                        "on-tertiary": "#001e4a",
+                        "on-tertiary-container": "#000311",
+                        "on-secondary": "#005a3c",
+                        "surface-tint": "#ba9eff",
+                        "secondary-fixed-dim": "#58e7ab",
+                        "background": "#0a0e17",
+                        "on-secondary-fixed-variant": "#006544",
+                        "surface-variant": "#202633",
+                        "on-background": "#ebedfb",
+                        "on-error": "#490013",
+                        "tertiary": "#699cff",
+                        "on-tertiary-fixed-variant": "#00377b",
+                        "tertiary-dim": "#699cff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script> -->
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="./dist/output.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(32, 38, 51, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .light-leak {
+            border-top: 1px solid rgba(186, 158, 255, 0.2);
+            border-left: 1px solid rgba(186, 158, 255, 0.2);
+        }
+
+        .neon-glow-purple {
+            box-shadow: 0 0 40px rgba(186, 158, 255, 0.05);
+        }
+
+        .machined-gradient {
+            background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%);
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes float-delayed {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(186, 158, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(186, 158, 255, 0.4);
+            }
+        }
+
+        @keyframes moving-gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-delayed 5s ease-in-out infinite 1s;
+        }
+
+        .animate-fade-up {
+            animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .interactive-bg {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-secondary selection:text-on-secondary">
+    <!-- Interactive Background Glow -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-40" id="mouse-glow">
+        <div class="absolute w-[800px] h-[800px] bg-primary/10 blur-[150px] rounded-full interactive-bg"
+            style="top: 20%; left: 30%;"></div>
+    </div>
+    <!-- TopNavBar (Shared Component) -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl shadow-[0_0_20px_rgba(186,158,255,0.05)]">
+        <div class="flex justify-between items-center px-8 h-20 w-full max-w-7xl mx-auto">
+            <div class="text-xl font-bold tracking-tighter text-slate-100 font-headline">
+                NEON_ARCHITECT
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a class="font-label text-slate-400 hover:text-slate-100 transition-colors text-sm"
+                    href="#">Projects</a>
+                <a class="font-label text-slate-400 hover:text-slate-100 transition-colors text-sm" href="#">Skills</a>
+                <a class="font-label text-slate-400 hover:text-slate-100 transition-colors text-sm" href="#">Process</a>
+            </div>
+            <button
+                class="bg-primary hover:bg-primary-dim text-on-primary-container px-6 py-2.5 rounded-xl font-label text-sm transition-all duration-300 shadow-lg shadow-primary/10">
+                Let's Talk
+            </button>
+        </div>
+    </nav>
+    <main class="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20">
+        <section class="hero_section">
+            <!-- Background Ambient Effects -->
+            <div class="absolute inset-0 z-0 pointer-events-none">
+                <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/5 blur-[120px] rounded-full">
+                </div>
+                <div
+                    class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/5 blur-[120px] rounded-full">
+                </div>
+                <div class="absolute inset-0"
+                    style="background-image: radial-gradient(circle at 2px 2px, rgba(186, 158, 255, 0.03) 1px, transparent 0); background-size: 40px 40px;">
+                </div>
+            </div>
+            <!-- Hero Canvas -->
+            <div
+                class="relative z-10 max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 flex flex-col space-y-8">
+                    <div
+                        class="animate-fade-up inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full w-fit">
+                        <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        <span class="font-label text-[10px] uppercase tracking-widest text-secondary">Available for new
+                            projects</span>
+                    </div>
+                    <h1
+                        class="animate-fade-up delay-100 font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-on-surface leading-[1.05]">
+                        I Build Scalable <br />
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-secondary bg-[length:200%_auto] animate-[moving-gradient_8s_linear_infinite]">Backend
+                            Systems</span> <br />
+                        That Power Your Vision.
+                    </h1>
+                    <p
+                        class="animate-fade-up delay-200 font-body text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed">
+                        Crafting robust, high-performance web applications with Laravel. Turning complex business
+                        requirements into elegant, maintainable code.
+                    </p>
+                    <div class="animate-fade-up delay-300 flex flex-col sm:flex-row gap-4 pt-4">
+                        <button
+                            class="animate-pulse-glow machined-gradient text-on-primary font-label px-8 py-4 rounded-xl text-md flex items-center justify-center gap-2 hover:scale-[1.05] transition-all active:scale-[0.98] shadow-xl shadow-primary/20">
+                            Let's build something great together
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">arrow_right_alt</span>
+                        </button>
+                        <button
+                            class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label px-8 py-4 rounded-xl text-md transition-colors border border-outline-variant/15">
+                            View my work
+                        </button>
+                    </div>
+                    <!-- Tech Stack Minimalist Bar -->
+                    <div class="animate-fade-up delay-300 pt-12 flex flex-col gap-4">
+                        <span class="font-label text-xs uppercase tracking-[0.2em] text-outline">Engineered with
+                            precision</span>
+                        <div class="flex flex-wrap gap-6 items-center opacity-60">
+                            <div class="flex items-center gap-2 group cursor-default">
+                                <span class="material-symbols-outlined text-secondary"
+                                    data-icon="terminal">terminal</span>
+                                <span class="font-label text-sm group-hover:text-on-surface transition-colors">Laravel
+                                    11</span>
+                            </div>
+                            <div class="flex items-center gap-2 group cursor-default">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="database">database</span>
+                                <span
+                                    class="font-label text-sm group-hover:text-on-surface transition-colors">PostgreSQL</span>
+                            </div>
+                            <div class="flex items-center gap-2 group cursor-default">
+                                <span class="material-symbols-outlined text-tertiary" data-icon="bolt">bolt</span>
+                                <span
+                                    class="font-label text-sm group-hover:text-on-surface transition-colors">Redis</span>
+                            </div>
+                            <div class="flex items-center gap-2 group cursor-default">
+                                <span class="material-symbols-outlined text-secondary" data-icon="cloud">cloud</span>
+                                <span class="font-label text-sm group-hover:text-on-surface transition-colors">AWS
+                                    Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Code/Visual Element -->
+                <div class="lg:col-span-5 relative hidden lg:block">
+                    <div
+                        class="animate-float glass-card light-leak p-6 rounded-xl border border-outline-variant/10 neon-glow-purple relative overflow-hidden group">
+                        <!-- Subtle background glow behind the card -->
+                        <div
+                            class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 blur-[60px] rounded-full group-hover:bg-primary/30 transition-all duration-700">
+                        </div>
+                        <!-- Code Fragment Header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex gap-1.5">
+                                <div class="w-2.5 h-2.5 rounded-full bg-error-dim/40"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-secondary/40"></div>
+                            </div>
+                            <div class="font-label text-[10px] text-outline tracking-wider">ArchitectureService.php
+                            </div>
+                        </div>
+                        <!-- Code Fragment Content -->
+                        <div class="font-label text-sm leading-relaxed text-on-surface-variant space-y-1">
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">01</span><span><span
+                                        class="text-primary">namespace</span> App\Services;</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">02</span><span></span>
+                            </div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">03</span><span><span
+                                        class="text-secondary">class</span> <span
+                                        class="text-tertiary">ScalableSystem</span></span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">04</span><span>{</span>
+                            </div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">05</span><span
+                                    class="pl-4"><span class="text-primary">public function</span> <span
+                                        class="text-tertiary">execute</span>()</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">06</span><span
+                                    class="pl-4">{</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">07</span><span
+                                    class="pl-8 text-on-surface">return <span
+                                        class="text-primary">Vision</span>::powerUp([</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">08</span><span
+                                    class="pl-12">'performance' =&gt; 'high',</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">09</span><span
+                                    class="pl-12">'scale' =&gt; 'global'</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">10</span><span
+                                    class="pl-8 text-on-surface">]);</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">11</span><span
+                                    class="pl-4">}</span></div>
+                            <div class="flex gap-4"><span class="text-outline/40 select-none">12</span><span>}</span>
+                            </div>
+                        </div>
+                        <!-- System Load Widget -->
+                        <div
+                            class="animate-float-delayed mt-8 p-4 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-secondary/10 rounded-lg">
+                                    <span class="material-symbols-outlined text-secondary text-lg"
+                                        data-icon="memory">memory</span>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-outline font-label uppercase">System Load</div>
+                                    <div class="text-xs font-label text-secondary">Optimal Performance</div>
+                                </div>
+                            </div>
+                            <div class="h-1 w-24 bg-surface-container-high rounded-full overflow-hidden">
+                                <div class="h-full w-[85%] bg-secondary rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Decorative Image -->
+                    <div
+                        class="animate-float-delayed absolute -bottom-10 -left-10 w-40 h-40 glass-card rounded-xl border border-outline-variant/15 p-1 overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover rounded-lg opacity-80"
+                            data-alt="abstract close-up of violet and green optic fiber lights against a dark background with sharp focus and bokeh effects"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK5QiNb_EgfEmMRHnyQarWn2kn8p0GRoHipytbpa_umfM31RF7Ss0x20vx7h0-WslEQLzlF1g2iNNWpty2NGZeOpkBily4yjd-Na5TNzOfCrppRzLKdPruTvvW40-Bzu2XCv30_D2E0jnaHVby0YkHb8HpdcvX8Yoi-wGpQvWVsjC21NCbYC8IpiA9qh-1dJa2rBigYlwX80N1tyU5KC15ALearN46p4OkF7egNuyRhb6irbiUG7HDI4AmlCRu2VRSRPOd0bXm6w-v" />
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+                <span class="font-label text-[10px] uppercase tracking-widest">Scroll to explore</span>
+                <div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+            </div>
+        </section>
+        <section class="projects_section pt-32 pb-24 px-8 max-w-7xl mx-auto min-h-screen">
+            <!-- Header Section -->
+            <header class="mb-20 text-left">
+                <div
+                    class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/15">
+                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    <span class="font-label text-xs uppercase tracking-widest text-secondary">Work Portfolio</span>
+                </div>
+                <h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 text-on-surface">
+                    Featured <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Laravel</span>
+                    Solutions
+                </h1>
+                <p class="max-w-2xl text-on-surface-variant text-lg leading-relaxed font-body">
+                    Architecting robust backend infrastructures and high-performance web applications with Laravel's
+                    elegant
+                    ecosystem.
+                    Focused on scalability, security, and developer experience.
+                </p>
+            </header>
+            <!-- Projects Bento Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Enterprise SaaS -->
+                <article
+                    class="reveal project-card group relative flex flex-col bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/5">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img alt="Project Visual"
+                            class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Modern dark UI dashboard with neon purple data visualizations and intricate charts representing SaaS metrics"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_voaLFjfA_nPNBMG7HS0aJ8LpAfknXrNonATRB7wgQq2y6nJXiZL_gmhjQ3-5M1MS7tZj5qLpO3q8vY_rDeZ9ESxXNB1GGb_qTp9Ws2rOC_juED3w6hf3VEWHm4O0MU0cdOFYtRD1EkUgWqRk8koJGn0Yy7pWVvYAHI8Y2ebi6z53_-WhbP53H51xds9_fupuLsM3nsEMFI4ePhZQXsz5JZ5dUB0QI1GX2lkB_-MKL-h9JuODI5t-ZIL12uAgHo_uzlYiWlJOodG5" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow glass-card light-leak">
+                        <div class="flex gap-2 mb-4">
+                            <span
+                                class="font-label text-[10px] px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary border border-secondary/20">Laravel</span>
+                            <span
+                                class="font-label text-[10px] px-2 py-0.5 rounded-full bg-surface-container-highest text-primary border border-primary/20">Redis</span>
+                        </div>
+                        <h3
+                            class="font-headline text-2xl font-bold mb-4 group-hover:text-glow-primary transition-all duration-300">
+                            Enterprise SaaS Dashboard</h3>
+                        <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
+                            Optimized database queries and implemented multi-layer caching to handle 100k+ daily active
+                            users with sub-100ms response times.
+                        </p>
+                        <div class="mt-auto pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+                            <div class="flex -space-x-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        style="font-variation-settings: 'FILL' 1;">terminal</span>
+                                </div>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        style="font-variation-settings: 'FILL' 1;">database</span>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors cursor-pointer">arrow_outward</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 2: Real-time API Engine -->
+                <article
+                    class="reveal delay-100 project-card group relative flex flex-col bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/5">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img alt="Project Visual"
+                            class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Abstract server room data flow with neon green light trails representing real-time API communication"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnS-xNDFtFmqop01OTjTFTd2RyvS_ZR1EAl2BFrjr5D5f5Ao1EiyTWbc1vK6M4upoPkI1SINPq7PpEw-xLV1iHbRAq9-sQozrnB3FQ6QKGenCdRupwAXnY14oRaXtTZuHt0kkZqAP51CeKFv_0eAGhrVTAqxWIElxb4yM_rnJiWzxgya5QbIgg4S_UC0u2UWXplBWYzkb7xcSakhFz0qP4tJDBTEkUnR3H8RFV34_JQqvSlnMOgomwg4BmGfCjB3wDg-k2EZ8sozMg" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow glass-card light-leak">
+                        <div class="flex gap-2 mb-4">
+                            <span
+                                class="font-label text-[10px] px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary border border-secondary/20">MySQL</span>
+                            <span
+                                class="font-label text-[10px] px-2 py-0.5 rounded-full bg-surface-container-highest text-tertiary border border-tertiary/20">WebSockets</span>
+                        </div>
+                        <h3
+                            class="font-headline text-2xl font-bold mb-4 group-hover:text-glow-primary transition-all duration-300">
+                            Real-time API Engine</h3>
+                        <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
+                            Engineered a high-concurrency event broadcasting system using Laravel Echo and custom
+                            Socket.io
+                            integration for financial data.
+                        </p>
+                        <div class="mt-auto pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+                            <div class="flex -space-x-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        style="font-variation-settings: 'FILL' 1;">speed</span>
+                                </div>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        style="font-variation-settings: 'FILL' 1;">sync</span>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors cursor-pointer">arrow_outward</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 3: E-commerce Infrastructure -->
+                <article
+                    class="reveal delay-200 project-card group relative flex flex-col bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/5">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img alt="Project Visual"
+                            class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Sleek e-commerce product grid with high-end photography and a minimalist dark shopping cart interface"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8nxYEpo7PWSMGSYp0y7mR6duj6s8L4LAFWLUe4zzDUSJgk13UebyBsUVLxWXZ3Xg6hgjRiLtDGUb0bEi8d3SW0LD_OOvvyBHnQ0Xrxy1hAhJXeahGSD6MT22e3JjC349UX34yWbrIWJIpA9mu7hYJLIMrtyOkrmMkDD1aj9FFujTznYHEBN7tudrMy_QZWoZ0dTeIdplvJKpb6RKvNt4uBpYQS7uJuAFZ96HsXVK53pNIjdODJrLgy9pQ7n20XqQCiOyGhNu0sgX6" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow glass-card light-leak">
+                        <div class="flex gap-2 mb-4">
+                            <span
+                                class="font-label text-[10px] px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary border border-secondary/20">Alpine.js</span>
+                            <span
+                                class="font-label text-[10px] px-2 py-0.5 rounded-full bg-surface-container-highest text-primary border border-primary/20">Stripe</span>
+                        </div>
+                        <h3
+                            class="font-headline text-2xl font-bold mb-4 group-hover:text-glow-primary transition-all duration-300">
+                            E-commerce Infrastructure</h3>
+                        <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
+                            Developed a headless commerce core with automated inventory management and a custom-built
+                            payment orchestration layer.
+                        </p>
+                        <div class="mt-auto pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+                            <div class="flex -space-x-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+                                </div>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        style="font-variation-settings: 'FILL' 1;">security</span>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors cursor-pointer">arrow_outward</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <!-- Technical Fragment Detail -->
+            <div class="mt-32 grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <h2 class="font-headline text-3xl font-bold">Architecture First</h2>
+                    <p class="text-on-surface-variant leading-relaxed">
+                        I believe code should be as beautiful as the UI it powers. Using clean architecture principles
+                        and
+                        Laravel's best practices, I build systems that are not just functional, but maintainable for
+                        years.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div
+                            class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10 transition-all duration-300 hover:bg-surface-container-high">
+                            <span class="material-symbols-outlined text-secondary block mb-2">auto_awesome</span>
+                            <h4 class="font-headline text-sm font-bold">SOLID Design</h4>
+                            <p class="text-[10px] text-on-surface-variant font-label">Decoupled logic &amp; modular
+                                builds
+                            </p>
+                        </div>
+                        <div
+                            class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10 transition-all duration-300 hover:bg-surface-container-high">
+                            <span class="material-symbols-outlined text-primary block mb-2">shield_with_heart</span>
+                            <h4 class="font-headline text-sm font-bold">Zero-Vulnerability</h4>
+                            <p class="text-[10px] text-on-surface-variant font-label">Security-first implementation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group side-reveal">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200">
+                    </div>
+                    <div
+                        class="relative bg-surface-container-lowest border-l-4 border-primary p-6 rounded-xl font-label text-sm leading-loose text-on-surface/80 overflow-hidden shadow-2xl transition-all duration-500 hover:scale-[1.02]">
+                        <div class="flex gap-2 mb-4 border-b border-outline-variant/10 pb-4">
+                            <div class="w-3 h-3 rounded-full bg-error/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-secondary/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-tertiary/50"></div>
+                        </div>
+                        <pre class="overflow-x-auto"><code><span class="text-primary-dim">namespace</span> App\Http\Controllers;
+
+<span class="text-secondary">class</span> ProjectController <span class="text-secondary">extends</span> Controller
+{
+    <span class="text-primary-dim">public function</span> __invoke(Request <span class="text-tertiary">$request</span>)
+    {
+        <span class="text-on-surface-variant">// Delivering high-performance Laravel solutions</span>
+        <span class="text-primary-dim">return</span> Project::query()
+            -&gt;with(['metrics', 'stack'])
+            -&gt;where('status', 'optimized')
+            -&gt;paginate(<span class="text-secondary">10</span>);
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="process_section pt-32 pb-24 overflow-hidden">
+            <!-- Header Section -->
+            <section class="max-w-7xl mx-auto px-8 mb-24 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    <span class="text-secondary font-label text-xs tracking-widest uppercase">Workflow</span>
+                </div>
+                <h1
+                    class="text-5xl md:text-7xl font-extrabold font-headline text-on-surface leading-[1.1] tracking-tighter max-w-3xl">
+                    From Concept to <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Deployment</span>
+                </h1>
+                <p class="mt-8 text-on-surface-variant text-lg max-w-xl font-body leading-relaxed">
+                    A surgical approach to backend engineering. We translate complex business logic into scalable,
+                    high-performance Laravel architectures.
+                </p>
+            </section>
+            <!-- Timeline Section -->
+            <section class="relative max-w-7xl mx-auto px-8" id="timeline-section">
+                <!-- Atmospheric Glow -->
+                <div
+                    class="absolute -top-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none">
+                </div>
+                <div
+                    class="absolute -bottom-40 -right-40 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none">
+                </div>
+                <!-- Timeline Container -->
+                <div class="relative grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-16">
+                    <!-- Vertical Progress Line (Mobile Only) -->
+                    <div class="md:hidden absolute left-4 top-0 bottom-0 w-0.5 timeline-path-bg opacity-30">
+                        <div class="timeline-progress h-0 w-0.5" id="progress-line-mobile"></div>
+                    </div>
+                    <!-- Horizontal Progress Line (Desktop Only) -->
+                    <div
+                        class="hidden md:block absolute top-[2.25rem] left-0 right-0 h-0.5 timeline-path-bg opacity-20">
+                        <div class="timeline-progress h-0.5 w-0" id="progress-line-desktop"></div>
+                    </div>
+                    <!-- Step 1: Planning -->
+                    <div class="relative z-10 group reveal-card" style="transition-delay: 0.1s">
+                        <div class="mb-10 flex flex-col items-center md:items-start">
+                            <div
+                                class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-high border border-outline-variant/20 shadow-xl group-hover:border-secondary transition-all duration-500 relative">
+                                <span class="material-symbols-outlined text-secondary"
+                                    data-icon="architecture">architecture</span>
+                                <div
+                                    class="absolute -top-1 -right-1 w-3 h-3 bg-secondary rounded-full border-2 border-surface">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="glass-card p-8 rounded-xl transition-all duration-500 hover:bg-surface-container-highest/60 hover:-translate-y-2">
+                            <div class="font-label text-xs text-secondary/70 mb-2 uppercase tracking-[0.2em]">01.
+                                Initialization</div>
+                            <h3 class="text-2xl font-bold font-headline text-on-surface mb-4">Planning</h3>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-6 font-body">
+                                Deep dive into consultation and architecture design to ensure structural integrity
+                                before a
+                                single line of code is written.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">Consultation</span>
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">ERD
+                                    Mapping</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 2: Development -->
+                    <div class="relative z-10 group reveal-card" style="transition-delay: 0.2s">
+                        <div class="mb-10 flex flex-col items-center md:items-start">
+                            <div
+                                class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-high border border-outline-variant/20 shadow-xl group-hover:border-primary transition-all duration-500 relative">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="terminal">terminal</span>
+                                <div
+                                    class="absolute -top-1 -right-1 w-3 h-3 bg-primary rounded-full border-2 border-surface">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="glass-card p-8 rounded-xl transition-all duration-500 hover:bg-surface-container-highest/60 hover:-translate-y-2">
+                            <div class="font-label text-xs text-primary/70 mb-2 uppercase tracking-[0.2em]">02.
+                                Construction
+                            </div>
+                            <h3 class="text-2xl font-bold font-headline text-on-surface mb-4">Development</h3>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-6 font-body">
+                                Execution through Agile sprints, focusing on clean, modular Laravel code and
+                                sophisticated
+                                API design.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">Laravel
+                                    11</span>
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">Clean
+                                    Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 3: Testing -->
+                    <div class="relative z-10 group reveal-card" style="transition-delay: 0.3s">
+                        <div class="mb-10 flex flex-col items-center md:items-start">
+                            <div
+                                class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-high border border-outline-variant/20 shadow-xl group-hover:border-tertiary transition-all duration-500 relative">
+                                <span class="material-symbols-outlined text-tertiary"
+                                    data-icon="verified_user">verified_user</span>
+                                <div
+                                    class="absolute -top-1 -right-1 w-3 h-3 bg-tertiary rounded-full border-2 border-surface">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="glass-card p-8 rounded-xl transition-all duration-500 hover:bg-surface-container-highest/60 hover:-translate-y-2">
+                            <div class="font-label text-xs text-tertiary/70 mb-2 uppercase tracking-[0.2em]">03.
+                                Validation
+                            </div>
+                            <h3 class="text-2xl font-bold font-headline text-on-surface mb-4">Testing</h3>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-6 font-body">
+                                Rigorous quality assurance using Automated TDD and integration testing to guarantee a
+                                bug-free environment.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">Pest/PHPUnit</span>
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">TDD
+                                    Workflow</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 4: Deployment -->
+                    <div class="relative z-10 group reveal-card" style="transition-delay: 0.4s">
+                        <div class="mb-10 flex flex-col items-center md:items-start">
+                            <div
+                                class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-high border border-outline-variant/20 shadow-xl group-hover:border-secondary transition-all duration-500 relative">
+                                <span class="material-symbols-outlined text-secondary"
+                                    data-icon="rocket_launch">rocket_launch</span>
+                                <div
+                                    class="absolute -top-1 -right-1 w-3 h-3 bg-secondary rounded-full border-2 border-surface">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="glass-card p-8 rounded-xl transition-all duration-500 hover:bg-surface-container-highest/60 hover:-translate-y-2">
+                            <div class="font-label text-xs text-secondary/70 mb-2 uppercase tracking-[0.2em]">04.
+                                Delivery
+                            </div>
+                            <h3 class="text-2xl font-bold font-headline text-on-surface mb-4">Deployment</h3>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-6 font-body">
+                                Seamless go-live with CI/CD pipelines and high-performance server optimization for
+                                global
+                                availability.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">CI/CD
+                                    Forge</span>
+                                <span
+                                    class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant border border-outline-variant/10">Nginx
+                                    Tuning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Experience Detail Bento Section -->
+            <section class="max-w-7xl mx-auto px-8 mt-48">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Large Featured Image with Parallax -->
+                    <div class="md:col-span-2 relative h-[400px] rounded-xl overflow-hidden group parallax-container">
+                        <img alt="Cybersecurity lab"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 parallax-img"
+                            data-alt="Modern cybersecurity command center with multiple monitors showing code and network traffic in a dark moody tech aesthetic"
+                            id="parallax-bg"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqXvxnNlGbF6k5ySMrJOXvFpEAjTeywVjdh2SWj8-7cpL2lDsGgV0IR0VPTdIPlXqsxzYRc89Hft5OVVejZj4t_JYs0uDTzm7KQi7Z6Wz1vUfWDctpDDrZCDZ42h1ncSpLRLJXOLyPaEvNXLHGE3ELpqZHFE5SLh_AR91xouCEjI0QFH9ynEkt9M0SVoA98N16V3VrI7tflfevgcDNNkhUGMIwSd6YcymCi4GiKPYVZiutbo1zC-VP2G7qh6J-S7H6uI0V-_zLZRFS" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent">
+                        </div>
+                        <div class="absolute bottom-8 left-8">
+                            <h4 class="text-3xl font-bold font-headline text-on-surface">Architecting for Scale</h4>
+                            <p class="text-on-surface-variant mt-2 max-w-md font-body">Our experience spans complex
+                                fintech
+                                ecosystems to high-traffic SaaS platforms.</p>
+                        </div>
+                    </div>
+                    <!-- Vertical Data Card with Fade In -->
+                    <div
+                        class="bg-surface-container-low p-10 rounded-xl flex flex-col justify-between border-l-4 border-primary fade-in-up">
+                        <div>
+                            <div class="font-label text-secondary text-4xl font-bold mb-2">99.9%</div>
+                            <div class="text-on-surface-variant text-sm font-label uppercase tracking-wider">Uptime
+                                Guarantee</div>
+                        </div>
+                        <div class="mt-8">
+                            <p class="text-on-surface font-body leading-relaxed italic">
+                                "Precision is not an act, it's a habit. We build systems that don't just work—they
+                                endure."
+                            </p>
+                            <div class="mt-4 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+                                    <img alt="Founder"
+                                        data-alt="Close up portrait of a professional male developer with a confident look in a moody studio light"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwQ3_TchjI8_-MK9Uxd4JwSXlaWIAkLE9Dgg6ilY-EKF8aXfNOzBki3-8lb6tiRYY-5J3FXJt5g2zxFMI-NHguCBqRqgY5enw3EyGlNtDzKvzCw6XxYg7VXx-v4MeuvIlEY_xW2Ag1m26DUttRVKrwGY7urSgiIToEfSJqf5OQC3iOD-mdB7Iq_qlCte4bZVJF1Vq1gaatMJsv64ON90tjLRbzGeKeLNWuQOrDnUAFxX8FyVnnS2Yp8BFuwxYmTOqlrpfJA_EieMMe" />
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold font-headline">Lead Architect</div>
+                                    <div class="text-[10px] text-on-surface-variant font-label">Principal Engineer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <section class="skills_section pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="mb-20 text-center md:text-left animate-fade-in-up">
+                <div
+                    class="inline-block px-4 py-1 mb-6 rounded-full bg-surface-container-highest border border-outline-variant/15 text-secondary font-label text-xs tracking-widest uppercase">
+                    Core Capabilities
+                </div>
+                <h1
+                    class="font-headline text-5xl md:text-7xl font-extrabold text-on-surface leading-tight tracking-tighter max-w-3xl">
+                    Expertise That Scales With Your <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-secondary">Business</span>
+                </h1>
+                <p class="mt-8 text-on-surface-variant text-lg max-w-2xl font-body leading-relaxed">
+                    Engineering high-performance Laravel ecosystems where clean architecture meets seamless
+                    interactivity.
+                    Built for growth, secured for scale.
+                </p>
+            </div>
+            <!-- Solutions Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <!-- Solution 1: Scalable Backend Architecture -->
+                <div
+                    class="md:col-span-8 group relative overflow-hidden glass-card light-leak-top-left rounded-xl p-8 md:p-12 hover:bg-white/5 transition-all duration-500 neon-glow-purple animate-fade-in-up stagger-1">
+                    <div class="flex flex-col md:flex-row gap-12 justify-between">
+                        <div class="flex-1 space-y-6">
+                            <div
+                                class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center text-primary animate-float">
+                                <span class="material-symbols-outlined text-4xl" data-icon="database"
+                                    style="font-variation-settings: 'FILL' 1;">database</span>
+                            </div>
+                            <h3 class="font-headline text-3xl font-bold">Scalable Backend Architecture</h3>
+                            <p class="text-on-surface-variant font-body text-lg leading-relaxed">
+                                Robust server-side foundations engineered for millions of requests. Specializing in
+                                high-performance Laravel systems that prioritize maintainability and security.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-surface-container-highest font-label text-sm text-primary">Laravel</span>
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-surface-container-highest font-label text-sm text-on-surface-variant">PHP
+                                    8.3+</span>
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-surface-container-highest font-label text-sm text-on-surface-variant">Clean
+                                    Architecture</span>
+                            </div>
+                        </div>
+                        <div class="md:w-1/3 flex items-center justify-center relative">
+                            <!-- Abstract Visual Representative of Scalability -->
+                            <div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl scale-125"></div>
+                            <div class="relative w-full aspect-square border border-outline-variant/15 rounded-full flex items-center justify-center animate-float"
+                                style="animation-delay: -1s;">
+                                <div
+                                    class="w-3/4 aspect-square border border-primary/20 rounded-full flex items-center justify-center">
+                                    <div
+                                        class="w-1/2 aspect-square bg-primary/20 rounded-full animate-pulse flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary text-3xl">hub</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface p-2 rounded-lg border border-outline-variant/15">
+                                    <span class="material-symbols-outlined text-secondary text-sm">security</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Solution 2: Frontend Interactivity (Smaller Card) -->
+                <div
+                    class="md:col-span-4 group relative glass-card light-leak-top-left rounded-xl p-8 hover:bg-white/5 transition-all duration-500 neon-glow-green animate-fade-in-up stagger-2">
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary animate-float"
+                            style="animation-delay: -2s;">
+                            <span class="material-symbols-outlined text-3xl"
+                                data-icon="auto_awesome">auto_awesome</span>
+                        </div>
+                        <h3 class="font-headline text-2xl font-bold">Frontend Interactivity</h3>
+                        <p class="text-on-surface-variant font-body leading-relaxed">
+                            Creating reactive, SPA-like experiences without the complexity of heavy frameworks.
+                        </p>
+                        <div class="space-y-4 pt-4 border-t border-outline-variant/10">
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                <span class="font-label text-sm text-on-surface uppercase tracking-tighter">Laravel
+                                    Livewire</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                <span
+                                    class="font-label text-sm text-on-surface uppercase tracking-tighter">Alpine.js</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                <span class="font-label text-sm text-on-surface uppercase tracking-tighter">Tailwind
+                                    CSS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Solution 3: API Design & Integration -->
+                <div
+                    class="md:col-span-12 group relative glass-card light-leak-top-left rounded-xl p-8 md:p-12 hover:bg-white/5 transition-all duration-500 animate-fade-in-up stagger-3">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="md:w-1/2 order-2 md:order-1">
+                            <!-- Code Fragment Component -->
+                            <div
+                                class="relative rounded-lg overflow-hidden border-l-4 border-primary bg-surface-variant/40 p-6 font-label text-sm text-tertiary-fixed leading-loose backdrop-blur-md">
+                                <div class="flex gap-2 mb-4">
+                                    <div class="w-3 h-3 rounded-full bg-error-dim/40"></div>
+                                    <div class="w-3 h-3 rounded-full bg-secondary-container/40"></div>
+                                    <div class="w-3 h-3 rounded-full bg-tertiary-container/40"></div>
+                                </div>
+                                <div class="animate-code-typing">
+                                    <span class="text-on-surface-variant">GET</span> /api/v1/business-scale<br />
+                                    <span class="text-secondary">Authorization:</span> Bearer neon_token_...<br />
+                                </div>
+                                <div class="animate-pulse-subtle">
+                                    <span class="text-primary-container">{</span><br />
+                                        <span class="text-on-surface">"status"</span>: <span
+                                        class="text-secondary">"optimized"</span>,<br />
+                                        <span class="text-on-surface">"connectivity"</span>: <span
+                                        class="text-secondary">"high_availability"</span><br />
+                                    <span class="text-primary-container">}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 order-1 md:order-2 space-y-6">
+                            <div class="w-16 h-16 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary animate-float"
+                                style="animation-delay: -0.5s;">
+                                <span class="material-symbols-outlined text-4xl" data-icon="api">api</span>
+                            </div>
+                            <h3 class="font-headline text-3xl font-bold">API Design &amp; Integration</h3>
+                            <p class="text-on-surface-variant font-body text-lg leading-relaxed">
+                                Seamless data flow between your core systems and third-party services. I build RESTful
+                                architectures that are documented, versioned, and lightning-fast.
+                            </p>
+                            <ul class="grid grid-cols-2 gap-4">
+                                <li
+                                    class="flex items-center gap-2 text-on-surface font-label text-sm uppercase tracking-tighter">
+                                    <span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+                                    Stripe &amp; Payments
+                                </li>
+                                <li
+                                    class="flex items-center gap-2 text-on-surface font-label text-sm uppercase tracking-tighter">
+                                    <span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+                                    CRM Sync
+                                </li>
+                                <li
+                                    class="flex items-center gap-2 text-on-surface font-label text-sm uppercase tracking-tighter">
+                                    <span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+                                    Real-time Webhooks
+                                </li>
+                                <li
+                                    class="flex items-center gap-2 text-on-surface font-label text-sm uppercase tracking-tighter">
+                                    <span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+                                    OAuth Protocols
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom CTA -->
+            <div class="mt-24 text-center animate-fade-in-up stagger-4">
+                <h4 class="font-headline text-2xl font-bold text-on-surface mb-8">Ready to architect your next
+                    breakthrough?
+                </h4>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <button
+                        class="px-8 py-4 rounded-xl bg-gradient-to-br from-primary to-primary-dim text-on-primary font-bold shadow-[0_0_30px_rgba(186,158,255,0.2)] hover:scale-105 transition-all">
+                        Scale My Business
+                    </button>
+                    <button
+                        class="px-8 py-4 rounded-xl border border-outline-variant/30 text-on-surface font-bold hover:bg-white/5 transition-all">
+                        View Project Case Studies
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section class="contact_me relative pt-32 pb-20 px-6 min-h-screen flex flex-col items-center">
+            <!-- Background Ambient Glows -->
+            <div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+            <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/5 blur-[120px] rounded-full -z-10"></div>
+            <!-- Header Section -->
+            <div class="text-center max-w-3xl mb-16 fade-entrance">
+                <span
+                    class="font-label text-secondary text-xs tracking-[0.3em] uppercase mb-4 block">Initialization</span>
+                <h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface mb-6">
+                    Let's Build Something Great
+                </h1>
+                <p class="text-on-surface-variant text-lg md:text-xl font-body max-w-xl mx-auto">
+                    Ready to transform architectural blueprints into scalable Laravel realities? Start a conversation
+                    about
+                    your next venture.
+                </p>
+            </div>
+            <!-- Contact Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full max-w-screen-xl mx-auto">
+                <!-- Left Side: Info & Socials -->
+                <div class="lg:col-span-4 flex flex-col justify-center space-y-12">
+                    <div class="space-y-4 fade-entrance stagger-1">
+                        <h3 class="font-label text-sm text-secondary uppercase tracking-widest">Contact Details</h3>
+                        <div class="space-y-6">
+                            <div class="group flex items-start gap-4 transition-all duration-300 hover:translate-x-1">
+                                <div
+                                    class="bg-surface-container-high p-3 rounded-lg text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-on-primary group-hover:shadow-[0_0_15px_rgba(186,158,255,0.3)]">
+                                    <span class="material-symbols-outlined"
+                                        data-icon="alternate_email">alternate_email</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-on-surface-variant font-label uppercase">Direct Link</p>
+                                    <p class="text-on-surface font-headline font-bold">hello@neonarchitect.dev</p>
+                                </div>
+                            </div>
+                            <div class="group flex items-start gap-4 transition-all duration-300 hover:translate-x-1">
+                                <div
+                                    class="bg-surface-container-high p-3 rounded-lg text-secondary transition-all duration-300 group-hover:bg-secondary group-hover:text-on-secondary group-hover:shadow-[0_0_15px_rgba(105,246,184,0.3)]">
+                                    <span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-on-surface-variant font-label uppercase">Base of Ops</p>
+                                    <p class="text-on-surface font-headline font-bold">Remote / Distributed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 fade-entrance stagger-2">
+                        <h3 class="font-label text-sm text-secondary uppercase tracking-widest">Connect Elsewhere</h3>
+                        <div class="flex gap-4">
+                            <a class="bg-surface-container-low glass-stroke w-12 h-12 flex items-center justify-center rounded-lg hover:bg-surface-container-high hover:scale-110 transition-all text-on-surface hover:text-primary"
+                                href="#">
+                                <span class="material-symbols-outlined" data-icon="code">code</span>
+                            </a>
+                            <a class="bg-surface-container-low glass-stroke w-12 h-12 flex items-center justify-center rounded-lg hover:bg-surface-container-high hover:scale-110 transition-all text-on-surface hover:text-primary"
+                                href="#">
+                                <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                            </a>
+                            <a class="bg-surface-container-low glass-stroke w-12 h-12 flex items-center justify-center rounded-lg hover:bg-surface-container-high hover:scale-110 transition-all text-on-surface hover:text-primary"
+                                href="#">
+                                <span class="material-symbols-outlined" data-icon="share">share</span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Abstract Visual -->
+                    <div
+                        class="hidden lg:block relative rounded-xl overflow-hidden aspect-square surface-container-low glass-stroke fade-entrance stagger-3">
+                        <img alt="Cybersecurity and technology background"
+                            class="object-cover w-full h-full opacity-40 mix-blend-screen animate-pulse-slow"
+                            data-alt="Abstract digital visualization of circuit patterns with glowing purple and green light lines in a dark space"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZlI1cbGmG8xHA4rLnVJQDF95_zyZmlRyOvVNWb4mi0mjLG4ginNyk6lKYONbe4O9zOWbCFnBaj8Q4Z1sCTxHBopqa6cfzQCS1QVneyLlZwVI5AmlMG8E9l_axZQuSQCf7UgLfBBNdEPBX2QAngKH0Cji32h0wogtUNAb0nR2AZoRwxjctXhp5xBOsey0ahkdhz2Pwvr7T59AZR-sb6Az1xGfGj5JAgG7L6qc0YKEhR57zJbqvh7GreUL9Q6CFVLDjnGTAsr_Cl6CN" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent">
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <p
+                                class="font-label text-[10px] text-secondary tracking-widest uppercase flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                                System Status: Ready
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Side: Form -->
+                <div class="lg:col-span-8 fade-entrance stagger-4">
+                    <div
+                        class="bg-surface-container-low/40 backdrop-blur-2xl glass-stroke p-8 md:p-12 rounded-xl shadow-[0_0_60px_rgba(186,158,255,0.03)] hover:shadow-[0_0_60px_rgba(186,158,255,0.08)] transition-all duration-700">
+                        <form action="#" class="space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-2">
+                                    <label class="font-label text-xs text-on-surface-variant uppercase tracking-widest"
+                                        for="name">Project Identity (Name)</label>
+                                    <input
+                                        class="w-full bg-surface-container-high/50 border border-slate-800 rounded-xl focus:border-secondary focus:ring-2 focus:ring-primary/20 text-on-surface font-label transition-all duration-300 py-3 px-4 placeholder:text-on-surface-variant/30 outline-none shadow-inner"
+                                        id="name" name="name" placeholder="Enter your name" type="text" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="font-label text-xs text-on-surface-variant uppercase tracking-widest"
+                                        for="email">Callback Protocol (Email)</label>
+                                    <input
+                                        class="w-full bg-surface-container-high/50 border border-slate-800 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 text-on-surface font-label transition-all duration-300 py-3 px-4 placeholder:text-on-surface-variant/30 outline-none shadow-inner"
+                                        id="email" name="email" placeholder="your@email.com" type="email" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-label text-xs text-on-surface-variant uppercase tracking-widest"
+                                    for="subject">Project Scope (Subject)</label>
+                                <input
+                                    class="w-full bg-surface-container-high/50 border border-slate-800 rounded-xl focus:border-secondary focus:ring-2 focus:ring-primary/20 text-on-surface font-label transition-all duration-300 py-3 px-4 placeholder:text-on-surface-variant/30 outline-none shadow-inner"
+                                    id="subject" name="subject" placeholder="What are we building?" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-label text-xs text-on-surface-variant uppercase tracking-widest"
+                                    for="message">Functional Requirements (Message)</label>
+                                <textarea
+                                    class="w-full bg-surface-container-high/50 border border-slate-800 rounded-xl focus:border-secondary focus:ring-2 focus:ring-primary/20 text-on-surface font-label transition-all duration-300 py-3 px-4 placeholder:text-on-surface-variant/30 resize-none outline-none shadow-inner"
+                                    id="message" name="message" placeholder="Describe the architectural vision..."
+                                    rows="5"></textarea>
+                            </div>
+                            <div class="pt-4">
+                                <button
+                                    class="w-full md:w-auto bg-neon-gradient text-secondary px-12 py-4 rounded-xl font-headline font-bold text-lg hover:scale-[1.02] active:scale-95 hover:shadow-[0_0_35px_rgba(186,158,255,0.4)] transition-all duration-300 flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(186,158,255,0.2)] group"
+                                    type="submit">
+                                    Send Message
+                                    <span
+                                        class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-2"
+                                        data-icon="send">send</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer (Shared Component) -->
+    <footer class="bg-slate-950 w-full py-12 px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto">
+            <div class="text-lg font-black text-slate-200 font-headline">NEON_ARCHITECT</div>
+            <p class="font-body text-slate-500 text-sm">© 2024 The Neon Architect. Built with Laravel &amp; Precision.
+            </p>
+            <div class="flex gap-8">
+                <a class="font-label text-sm text-slate-500 hover:text-emerald-300 transition-all duration-300"
+                    href="#">GitHub</a>
+                <a class="font-label text-sm text-slate-500 hover:text-emerald-300 transition-all duration-300"
+                    href="#">LinkedIn</a>
+                <a class="font-label text-sm text-slate-500 hover:text-emerald-300 transition-all duration-300"
+                    href="#">Email</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Subtle mouse-follow background movement
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.getElementById('mouse-glow');
+            const bgElement = glow.querySelector('.interactive-bg');
+
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+
+            bgElement.style.transform = `translate(${x * 50}px, ${y * 50}px)`;
+        });
+    </script>
+</body>
+
+</html>
