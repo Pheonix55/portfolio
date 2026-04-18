@@ -1,4 +1,10 @@
 {
+  "name": "portfolio-site",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tailwindcss -i ./assets/style.css -o ./dist/output.css --minify",
+    "watch": "tailwindcss -i ./assets/style.css -o ./dist/output.css --watch"
+  },
   "devDependencies": {
     "tailwindcss": "^3.4.19"
   }
